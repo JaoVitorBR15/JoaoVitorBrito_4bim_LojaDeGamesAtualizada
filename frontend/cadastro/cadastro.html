@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro | GameStore</title>
+<link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="cadastro.css">
+<script src="cadastro.js" defer></script>
+</head>
+<body>
+<header class="topo"><a class="marca" href="../index.html">GameStore</a><nav aria-label="Navegação"><a href="../index.html">Início</a><a href="../jogos.html">Jogos</a><a href="../login/login.html">Entrar</a></nav></header>
+<main class="pagina"><section class="cartao">
+<h1>Crie sua conta</h1><p>Cadastre-se para fazer parte da GameStore.</p>
+<form id="form-cadastro" novalidate>
+<div class="campo"><label for="nome">Nome completo</label><input id="nome" name="nome" type="text" maxlength="120" autocomplete="name" required></div>
+<div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" maxlength="150" autocomplete="email" required></div>
+<div class="campo"><label for="telefone">Telefone</label><input id="telefone" name="telefone" type="tel" maxlength="25" autocomplete="tel"></div>
+<div class="campo"><label for="senha">Senha</label><input id="senha" name="senha" type="password" minlength="8" autocomplete="new-password" required><small>Mínimo de 8 caracteres.</small></div>
+<div class="campo"><label for="confirmar-senha">Confirme sua senha</label><input id="confirmar-senha" name="confirmarSenha" type="password" minlength="8" autocomplete="new-password" required></div>
+<p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+<button id="botao-cadastrar" type="submit">Criar conta</button>
+</form>
+<p class="login">Já possui uma conta? <a href="../login/login.html">Faça login</a>.</p>
+</section></main>
+<footer>&copy; <span id="ano"></span> GameStore.</footer>
+</body></html>

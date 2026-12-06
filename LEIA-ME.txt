@@ -1,0 +1,83 @@
+PACOTE DE AUTENTICACAO - GAME STORE
+====================================
+
+Este pacote foi preparado para o repositorio:
+JaoVitorBR15/JoaoVitorBrito_4bim_LojaDeGamesAtualizada
+
+1. COMO EXTRAIR
+Extraia o conteudo deste ZIP na pasta principal do projeto, mantendo a estrutura
+de pastas. Autorize a substituicao de backend/server.js. Os arquivos de
+autenticacao que estavam vazios serao preenchidos.
+
+2. CONFIGURAR O .env
+Na raiz do projeto, crie ou edite o arquivo .env.
+Use configuracao/.env.example como modelo, mas NAO renomeie nem substitua
+seu .env atual sem antes preservar os dados do PostgreSQL.
+
+Preencha DB_HOST, DB_PORT, DB_USER, DB_PASSWORD e DB_NAME com os mesmos dados
+que seu projeto ja utiliza. Defina COOKIE_SECRET com uma chave aleatoria longa
+(minimo de 32 caracteres). Defina ADMIN_EMAIL e ADMIN_INITIAL_PASSWORD.
+Nao publique o .env no GitHub.
+
+3. CONFERIR O BANCO
+O script espera que as tabelas usuarios e clientes ja existam, com as colunas:
+clientes: id_cliente, nome, email, telefone
+usuarios: id_usuario, nome_usuario, email_usuario, senha_usuario,
+          tipo_usuario, id_cliente
+
+A tabela usuarios deve aceitar tipo_usuario 'cliente' ou 'admin', e permitir
+id_cliente NULL para administradores. O SQL atual do projeto ja define esse
+formato. NAO execute o arquivo SQL completo novamente sem backup: ele contem
+DROP TABLE.
+
+4. INSTALAR E CRIAR O ADMINISTRADOR
+Abra o terminal na raiz do projeto e execute:
+
+npm install
+npm run admin:criar
+
+O script cria a conta administrativa. Se ja existir uma conta admin com o
+mesmo e-mail, atualiza nome e senha. Se o e-mail pertencer a um cliente,
+interrompe sem alterar a conta.
+
+5. INICIAR
+Execute:
+
+npm start
+
+O servidor deve informar:
+Servidor funcionando em http://localhost:3001
+
+6. ABRIR A TELA DE LOGIN
+Abra frontend/login/login.html usando Live Server.
+IMPORTANTE: use o endereco com localhost, por exemplo:
+http://localhost:5500/login/login.html
+
+Evite abrir pelo endereco 127.0.0.1, pois o frontend e a API precisam usar
+o mesmo host para que o navegador envie o cookie de sessao corretamente.
+
+7. TESTAR
+- Entre com ADMIN_EMAIL e ADMIN_INITIAL_PASSWORD definidos no .env.
+- A tela deve mostrar que voce esta conectado como Administrador.
+- Clique em Sair da conta.
+- Crie uma conta de cliente com outro e-mail.
+- Entre com a conta de cliente e confira se o perfil aparece como Cliente.
+- Em DevTools > Network, GET /auth/sessao deve retornar 200 quando conectado.
+  Sem login, o retorno 401 e esperado.
+
+ROTAS CRIADAS
+POST /auth/login
+POST /auth/cadastro
+GET  /auth/sessao
+POST /auth/logout
+
+OBSERVACOES IMPORTANTES
+- O cadastro publico cria somente contas de cliente.
+- A conta admin e criada pelo script, nao pelo formulario.
+- Os middlewares de autenticacao e administrador estao incluidos, mas as rotas
+  CRUD existentes nao foram bloqueadas por eles neste pacote. Isso evita
+  interromper os testes atuais do CRUD enquanto a autenticacao e validada.
+  Para exigir login/admin em todas as operacoes administrativas, sera necessario
+  integrar os middlewares nas rotas e enviar credentials: 'include' nos fetch
+  correspondentes.
+- O pacote nao altera suas tabelas nem apaga dados.

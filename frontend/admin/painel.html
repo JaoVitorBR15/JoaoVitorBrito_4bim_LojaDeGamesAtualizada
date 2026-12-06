@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel administrativo | GameStore</title>
+<link rel="stylesheet" href="../css/global.css">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#10131b;color:#f4f5f8;font-family:Arial,Helvetica,sans-serif}
+header{padding:18px clamp(18px,5vw,64px);display:flex;justify-content:space-between;align-items:center;gap:18px;background:#191e2a;border-bottom:1px solid #30394b}
+header h1{margin:0;font-size:1.35rem}button{padding:10px 15px;color:#fff;background:#9a3945;border:0;border-radius:7px;font-weight:700;cursor:pointer}
+main{width:min(1100px,calc(100% - 36px));margin:42px auto}.boas-vindas{margin-bottom:28px}.boas-vindas p,.descricao{color:#b8c0d0;line-height:1.5}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.atalho{display:block;padding:22px;color:#f4f5f8;text-decoration:none;background:#1a2030;border:1px solid #30394b;border-radius:12px}
+.atalho:hover{border-color:#79aaff;transform:translateY(-2px)}.atalho h3{margin:0 0 9px}.atalho p{margin:0;color:#b8c0d0;line-height:1.45}
+#aviso{padding:16px;color:#ffd0d0;background:#45232a;border-radius:8px}footer{padding:18px;color:#aeb8ca;text-align:center}
+</style></head>
+<body>
+<header><h1>GameStore — Administração</h1><button id="botao-sair" type="button">Sair</button></header>
+<main>
+<section class="boas-vindas"><h2 id="titulo">Verificando acesso...</h2><p>Painel de gerenciamento da loja.</p></section>
+<p id="aviso" role="alert" hidden></p>
+<section id="conteudo" hidden><h2>Gerenciar cadastros</h2><p class="descricao">Selecione uma área para abrir sua página de gerenciamento.</p>
+<div class="grade">
+<a class="atalho" href="../jogos.html"><h3>Jogos</h3><p>Consultar e gerenciar jogos.</p></a>
+<a class="atalho" href="../plataformas.html"><h3>Plataformas</h3><p>Consultar e gerenciar plataformas.</p></a>
+<a class="atalho" href="../desenvolvedoras.html"><h3>Desenvolvedoras</h3><p>Consultar e gerenciar desenvolvedoras.</p></a>
+<a class="atalho" href="../clientes.html"><h3>Clientes</h3><p>Consultar clientes cadastrados.</p></a>
+<a class="atalho" href="../index.html"><h3>Ver loja</h3><p>Voltar à página inicial.</p></a>
+</div></section></main>
+<footer>&copy; <span id="ano"></span> GameStore.</footer>
+<script>
+'use strict';
+const API_AUTH='http://localhost:3001/auth';
+document.addEventListener('DOMContentLoaded',async()=>{
+ const titulo=document.querySelector('#titulo'),aviso=document.querySelector('#aviso'),conteudo=document.querySelector('#conteudo'),sair=document.querySelector('#botao-sair');
+ document.querySelector('#ano').textContent=new Date().getFullYear();
+ function negar(texto,destino='../login/login.html'){aviso.textContent=texto;aviso.hidden=false;conteudo.hidden=true;titulo.textContent='Acesso não autorizado';window.setTimeout(()=>location.href=destino,1800)}
+ try{
+  const resposta=await fetch(API_AUTH+'/sessao',{credentials:'include'});
+  if(resposta.status===401){negar('Entre com uma conta administrativa para acessar esta página.');return}
+  const dados=await resposta.json().catch(()=>({}));
+  if(!resposta.ok)throw new Error(dados.erro||'Falha ao verificar sessão.');
+  const usuario=dados.usuario||dados, tipo=usuario.tipo_usuario||usuario.tipoUsuario||usuario.tipo;
+  if(tipo!=='admin'){negar('Esta área é exclusiva para administradores.','../index.html');return}
+  titulo.textContent='Bem-vindo, '+(usuario.nome_usuario||usuario.nome||'administrador')+'!';
+  conteudo.hidden=false;
+ }catch(erro){console.error(erro);negar('Não foi possível validar sua sessão. Verifique o servidor.')}
+ sair.addEventListener('click',async()=>{sair.disabled=true;try{await fetch(API_AUTH+'/logout',{method:'POST',credentials:'include'})}catch(erro){console.error(erro)}finally{location.href='../login/login.html'}});
+});
+</script></body></html>
