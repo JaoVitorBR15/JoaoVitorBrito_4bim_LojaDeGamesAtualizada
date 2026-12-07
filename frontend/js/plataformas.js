@@ -1,4 +1,8 @@
-const API = 'http://localhost:3001';
+function fetchComSessao(url, opcoes = {}) {
+    return window.fetch(url, { credentials: 'include', ...opcoes });
+}
+
+const API = `${window.location.protocol}//${window.location.hostname}:3001`;
 
 const formSection = document.getElementById('formSection');
 const form = document.getElementById('form');
@@ -18,7 +22,7 @@ function mensagemExibir(texto, tipo = 'success') {
 
 async function carregar() {
     try {
-        const resposta = await fetch(`${API}/plataforma/listar`);
+        const resposta = await fetchComSessao(`${API}/plataforma/listar`);
         if (!resposta.ok) throw new Error();
 
         plataformas = await resposta.json();
@@ -60,7 +64,7 @@ function abrirNovo() {
 
 async function editar(id) {
     try {
-        const resposta = await fetch(`${API}/plataforma/${id}`);
+        const resposta = await fetchComSessao(`${API}/plataforma/${id}`);
         if (!resposta.ok) throw new Error();
 
         const p = await resposta.json();
@@ -87,7 +91,7 @@ async function excluir(id) {
     if (!confirm(`Excluir "${p.nome}"?`)) return;
 
     try {
-        const resposta = await fetch(`${API}/plataforma/${id}`, {
+        const resposta = await fetchComSessao(`${API}/plataforma/${id}`, {
             method: 'DELETE'
         });
 
@@ -119,7 +123,7 @@ form.addEventListener('submit', async event => {
     };
 
     try {
-        const resposta = await fetch(
+        const resposta = await fetchComSessao(
             modoEdicao
                 ? `${API}/plataforma/${id}`
                 : `${API}/plataforma`,

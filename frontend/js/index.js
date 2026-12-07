@@ -1,4 +1,6 @@
-const API = 'http://localhost:3001';
+const API = `${window.location.protocol}//${window.location.hostname}:3001`;
+
+async function redirecionarPerfil() { try { const r=await fetch(`${API}/auth/sessao`,{credentials:'include'}); if(!r.ok){location.replace('login/login.html');return;} const {usuario}=await r.json(); location.replace(usuario.tipo_usuario==='admin'?'admin/painel.html':'cliente/loja.html'); } catch (_) { location.replace('login/login.html'); } }
 
 async function verificarServidor() {
     const statusText = document.getElementById('statusText');
@@ -18,3 +20,4 @@ async function verificarServidor() {
 }
 
 verificarServidor();
+redirecionarPerfil();

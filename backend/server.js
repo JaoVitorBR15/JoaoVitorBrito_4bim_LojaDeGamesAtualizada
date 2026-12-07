@@ -12,6 +12,7 @@ const plataformaRoutes = require('./routes/plataformaRoutes');
 const desenvolvedoraRoutes = require('./routes/desenvolvedoraRoutes');
 const clienteRoutes = require('./routes/clienteRoutes');
 const loginRoutes = require('./routes/loginRoutes');
+const bibliotecaRoutes = require('./routes/bibliotecaRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -27,6 +28,7 @@ app.use('/imagens', express.static(path.join(__dirname, '../imagens')));
 
 // Rotas de autenticação
 app.use('/auth', loginRoutes);
+app.use('/biblioteca', bibliotecaRoutes);
 
 // Rotas existentes da Game Store
 app.use('/jogo', jogoRoutes);

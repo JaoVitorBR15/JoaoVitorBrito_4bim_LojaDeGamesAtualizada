@@ -16,7 +16,8 @@ DROP TABLE IF EXISTS plataformas CASCADE;
 DROP TABLE IF EXISTS desenvolvedoras CASCADE;
 DROP TABLE IF EXISTS usuarios CASCADE;
 DROP TABLE IF EXISTS clientes CASCADE;
-
+DROP TABLE IF EXISTS biblioteca CASCADE;
+DROP TABLE IF EXISTS favoritos CASCADE;
 
 /* =========================================================
    2. TABELA DE DESENVOLVEDORAS
@@ -154,6 +155,9 @@ CREATE TABLE usuarios (
 /* =========================================================
    8. INSERTS - DESENVOLVEDORAS
    ========================================================= */
+
+CREATE TABLE biblioteca (id_cliente INT NOT NULL REFERENCES clientes(id_cliente) ON DELETE CASCADE, id_jogo INT NOT NULL REFERENCES jogos(id_jogo) ON DELETE CASCADE, criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (id_cliente,id_jogo));
+CREATE TABLE favoritos (id_cliente INT NOT NULL REFERENCES clientes(id_cliente) ON DELETE CASCADE, id_jogo INT NOT NULL REFERENCES jogos(id_jogo) ON DELETE CASCADE, criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (id_cliente,id_jogo));
 
 INSERT INTO desenvolvedoras (nome, pais) VALUES
 ('Nintendo', 'Japão'),

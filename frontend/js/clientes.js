@@ -1,4 +1,8 @@
-const API = 'http://localhost:3001';
+function fetchComSessao(url, opcoes = {}) {
+    return window.fetch(url, { credentials: 'include', ...opcoes });
+}
+
+const API = `${window.location.protocol}//${window.location.hostname}:3001`;
 
 const formSection = document.getElementById('formSection');
 const form = document.getElementById('form');
@@ -20,7 +24,7 @@ async function carregar() {
     try {
 
         const resposta =
-            await fetch(`${API}/cliente/listar`);
+            await fetchComSessao(`${API}/cliente/listar`);
 
         if (!resposta.ok) throw new Error();
 
@@ -86,7 +90,7 @@ async function editar(id) {
     try {
 
         const resposta =
-            await fetch(`${API}/cliente/${id}`);
+            await fetchComSessao(`${API}/cliente/${id}`);
 
         if (!resposta.ok) throw new Error();
 
@@ -135,7 +139,7 @@ async function excluir(id) {
     try {
 
         const resposta =
-            await fetch(`${API}/cliente/${id}`, {
+            await fetchComSessao(`${API}/cliente/${id}`, {
                 method: 'DELETE'
             });
 
@@ -177,7 +181,7 @@ form.addEventListener('submit', async event => {
 
     try {
 
-        const resposta = await fetch(
+        const resposta = await fetchComSessao(
             modoEdicao
                 ? `${API}/cliente/${id}`
                 : `${API}/cliente`,

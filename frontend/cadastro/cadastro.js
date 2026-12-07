@@ -1,5 +1,5 @@
 'use strict';
-const API_CADASTRO = 'http://localhost:3001/auth/cadastro';
+const API_CADASTRO = `${window.location.protocol}//${window.location.hostname}:3001/auth/cadastro`;
 
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.querySelector('#form-cadastro');

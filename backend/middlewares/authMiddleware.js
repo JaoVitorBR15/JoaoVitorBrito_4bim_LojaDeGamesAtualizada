@@ -19,7 +19,7 @@ function lerCookie(req, nome) {
 
 async function autenticar(req, res, next) {
     try {
-        const token = lerCookie(req, 'gamestore_token');
+        const token = lerCookie(req, 'gamestore_session');
         const idUsuario = verificarToken(token);
 
         if (!idUsuario) {

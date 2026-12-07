@@ -5,6 +5,9 @@ const path = require('path');
 const jogoController = require('../controllers/jogoController');
 
 const router = express.Router();
+const autenticar = require('../middlewares/authMiddleware');
+const exigirAdmin = require('../middlewares/adminMiddleware');
+const somenteAdmin = [autenticar, exigirAdmin];
 
 
 /* =====================================================
@@ -55,16 +58,19 @@ router.get(
 
 router.post(
     '/',
+    somenteAdmin,
     jogoController.criarJogo
 );
 
 router.put(
     '/:id',
+    somenteAdmin,
     jogoController.atualizarJogo
 );
 
 router.delete(
     '/:id',
+    somenteAdmin,
     jogoController.deletarJogo
 );
 
@@ -80,6 +86,7 @@ router.get(
 
 router.put(
     '/:id/plataformas',
+    somenteAdmin,
     jogoController.associarPlataformas
 );
 
@@ -90,6 +97,7 @@ router.put(
 
 router.post(
     '/:id/detalhes',
+    somenteAdmin,
     jogoController.salvarDetalhes
 );
 
@@ -100,6 +108,7 @@ router.post(
 
 router.post(
     '/:id/imagem',
+    somenteAdmin,
     upload.single('imagem'),
     async (req, res) => {
 

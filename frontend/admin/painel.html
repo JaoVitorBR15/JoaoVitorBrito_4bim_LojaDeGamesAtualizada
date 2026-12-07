@@ -28,7 +28,7 @@ main{width:min(1100px,calc(100% - 36px));margin:42px auto}.boas-vindas{margin-bo
 <footer>&copy; <span id="ano"></span> GameStore.</footer>
 <script>
 'use strict';
-const API_AUTH='http://localhost:3001/auth';
+const API_AUTH=`${window.location.protocol}//${window.location.hostname}:3001/auth`;
 document.addEventListener('DOMContentLoaded',async()=>{
  const titulo=document.querySelector('#titulo'),aviso=document.querySelector('#aviso'),conteudo=document.querySelector('#conteudo'),sair=document.querySelector('#botao-sair');
  document.querySelector('#ano').textContent=new Date().getFullYear();

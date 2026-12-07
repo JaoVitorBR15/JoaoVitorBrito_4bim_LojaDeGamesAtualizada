@@ -2,15 +2,12 @@ const { query, pool } = require('../database');
 const { gerarHash, verificarSenha } = require('../utils/password');
 const { criarToken } = require('../utils/authToken');
 
-const NOME_COOKIE = 'gamestore_token';
-const DURACAO_SESSAO = 24 * 60 * 60 * 1000;
-
+const NOME_COOKIE = 'gamestore_session';
 function opcoesCookie() {
     return {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
-        maxAge: DURACAO_SESSAO,
         path: '/'
     };
 }

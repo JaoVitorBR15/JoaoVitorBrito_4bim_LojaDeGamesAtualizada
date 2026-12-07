@@ -4,6 +4,9 @@ const plataformaController =
     require('../controllers/plataformaController');
 
 const router = express.Router();
+const autenticar = require('../middlewares/authMiddleware');
+const exigirAdmin = require('../middlewares/adminMiddleware');
+const somenteAdmin = [autenticar, exigirAdmin];
 
 
 router.get(
@@ -18,16 +21,19 @@ router.get(
 
 router.post(
     '/',
+    somenteAdmin,
     plataformaController.criarPlataforma
 );
 
 router.put(
     '/:id',
+    somenteAdmin,
     plataformaController.atualizarPlataforma
 );
 
 router.delete(
     '/:id',
+    somenteAdmin,
     plataformaController.deletarPlataforma
 );
 

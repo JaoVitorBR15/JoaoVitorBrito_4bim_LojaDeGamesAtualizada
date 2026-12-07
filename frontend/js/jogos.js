@@ -1,4 +1,8 @@
-const API = 'http://localhost:3001';
+function fetchComSessao(url, opcoes = {}) {
+    return window.fetch(url, { credentials: 'include', ...opcoes });
+}
+
+const API = `${window.location.protocol}//${window.location.hostname}:3001`;
 
 const jogosGrid = document.getElementById('jogosGrid');
 const loading = document.getElementById('loading');
@@ -33,7 +37,7 @@ async function carregarJogos() {
     loading.classList.remove('hidden');
 
     try {
-        const resposta = await fetch(`${API}/jogo/listar`);
+        const resposta = await fetchComSessao(`${API}/jogo/listar`);
 
         if (!resposta.ok) {
             throw new Error('Erro ao buscar jogos.');
@@ -59,7 +63,7 @@ async function carregarPlataformasDosJogos() {
 
         try {
 
-            const resposta = await fetch(
+            const resposta = await fetchComSessao(
                 `${API}/jogo/${jogo.id_jogo}/plataformas`
             );
 
@@ -81,7 +85,7 @@ async function carregarDesenvolvedoras() {
     try {
 
         const resposta =
-            await fetch(`${API}/desenvolvedora/listar`);
+            await fetchComSessao(`${API}/desenvolvedora/listar`);
 
         const dados = await resposta.json();
 
@@ -122,7 +126,7 @@ async function carregarPlataformas() {
     try {
 
         const resposta =
-            await fetch(`${API}/plataforma/listar`);
+            await fetchComSessao(`${API}/plataforma/listar`);
 
         plataformas = await resposta.json();
 
@@ -305,7 +309,7 @@ async function editarJogo(id) {
     try {
 
         const resposta =
-            await fetch(`${API}/jogo/${id}`);
+            await fetchComSessao(`${API}/jogo/${id}`);
 
         if (!resposta.ok) {
             throw new Error();
@@ -349,7 +353,7 @@ async function editarJogo(id) {
         }
 
         const respostaPlataformas =
-            await fetch(`${API}/jogo/${id}/plataformas`);
+            await fetchComSessao(`${API}/jogo/${id}/plataformas`);
 
         const plataformasJogo =
             respostaPlataformas.ok
@@ -418,7 +422,7 @@ jogoForm.addEventListener('submit', async event => {
             ? 'PUT'
             : 'POST';
 
-        const resposta = await fetch(url, {
+        const resposta = await fetchComSessao(url, {
             method: metodo,
             headers: {
                 'Content-Type': 'application/json'
@@ -491,7 +495,7 @@ async function salvarDetalhes(id) {
     };
 
     const resposta =
-        await fetch(`${API}/jogo/${id}/detalhes`, {
+        await fetchComSessao(`${API}/jogo/${id}/detalhes`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -516,7 +520,7 @@ async function salvarPlataformas(id) {
             .map(cb => Number(cb.value));
 
     const resposta =
-        await fetch(`${API}/jogo/${id}/plataformas`, {
+        await fetchComSessao(`${API}/jogo/${id}/plataformas`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
@@ -543,7 +547,7 @@ async function enviarImagem(id, arquivo) {
     formData.append('imagem', arquivo);
 
     const resposta =
-        await fetch(`${API}/jogo/${id}/imagem`, {
+        await fetchComSessao(`${API}/jogo/${id}/imagem`, {
             method: 'POST',
             body: formData
         });
@@ -579,7 +583,7 @@ async function excluirJogo(id) {
     try {
 
         const resposta =
-            await fetch(`${API}/jogo/${id}`, {
+            await fetchComSessao(`${API}/jogo/${id}`, {
                 method: 'DELETE'
             });
 

@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3001/auth';
+const API_URL = `${window.location.protocol}//${window.location.hostname}:3001/auth`;
 
 const formLogin = document.getElementById('formLogin');
 const formCadastro = document.getElementById('formCadastro');
@@ -57,6 +57,8 @@ formLogin.addEventListener('submit', async (evento) => {
         mostrarMensagem(resultado.mensagem);
         formLogin.reset();
         exibirUsuario(resultado.usuario);
+        window.location.href = resultado.usuario.tipo_usuario === 'admin'
+            ? '../admin/painel.html' : '../cliente/loja.html';
     } catch (erro) {
         mostrarMensagem(erro.message, 'error');
     }
@@ -89,7 +91,8 @@ btnSair.addEventListener('click', async () => {
 async function verificarSessaoAtual() {
     try {
         const resultado = await requisicao('sessao');
-        exibirUsuario(resultado.usuario);
+        const usuario = resultado.usuario;
+        window.location.href = usuario.tipo_usuario === 'admin' ? '../admin/painel.html' : '../cliente/loja.html';
     } catch (erro) {
         exibirFormularios();
     }
